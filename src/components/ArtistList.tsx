@@ -319,14 +319,17 @@ export const ArtistList: React.FC<ArtistListProps> = ({
             return (
               <React.Fragment key={artist.id}>
                 {isNewStage && (
+                  <>
+                  {/* Zero-height sentinel: no sticky, so getBoundingClientRect gives true doc position */}
                   <div
                     ref={el => { stageRefs.current[artist.stage] = el; }}
                     data-stage={artist.stage}
-                    style={{
+                    style={{ height: 0, marginTop: index === 0 ? '0' : '32px' }}
+                  />
+                  <div style={{
                       display: 'flex',
                       alignItems: 'center',
                       gap: '14px',
-                      marginTop: index === 0 ? '0' : '32px',
                       marginBottom: '10px',
                       padding: '10px 16px',
                       background: 'rgba(6, 8, 20, 0.85)',
@@ -352,6 +355,7 @@ export const ArtistList: React.FC<ArtistListProps> = ({
                     </span>
                     <div style={{ flex: 1, height: '1px', background: 'rgba(0, 240, 255, 0.15)' }} />
                   </div>
+                  </>
                 )}
               <div className="artist-card">
                 
